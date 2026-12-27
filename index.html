@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Our Fourth Winter</title>
+<style>
+  body{margin:0;background:#081326}
+  canvas{display:block}
+  #opening{
+    position:fixed;inset:0;z-index:1;width:100%;border:0;padding:0;
+    background:transparent;color:#fff4dd;cursor:pointer;
+    font:normal 2.2vh Georgia,"Times New Roman",serif;
+    text-shadow:0 2px 6px #081326,0 0 22px #081326;
+  }
+  #opening:disabled{pointer-events:none}
+  #opening span{display:block}
+  .titles,.begin{position:absolute;left:0;width:100%}
+  .titles{top:6vh}
+  #opening:enabled .titles,#opening:enabled .begin{animation:appear 2.1s ease both}
+  .english{font-size:min(6.2vh,8vw);letter-spacing:.055em}
+  .chinese{font:2.35vh "Songti SC",SimSun,serif;letter-spacing:.32em;margin:1vh 0 1.65vh}
+  .dates{font-size:1.68vh;letter-spacing:.2em}
+  .begin{bottom:7vh;letter-spacing:.14em}
+  .begin span{animation:breathe 4s ease-in-out infinite}
+  @keyframes appear{from{opacity:0;transform:translateY(.65vh)}to{opacity:1;transform:none}}
+  @keyframes breathe{50%{opacity:.58}}
+  @media(prefers-reduced-motion:reduce){#opening span{animation:none!important}}
+  .memory-ui{
+    position:fixed;inset:0;pointer-events:none;color:#fff3db;
+    font-family:Georgia,"Songti SC",SimSun,serif;text-shadow:0 2px 8px #261309;
+  }
+  #invitation{
+    position:absolute;bottom:0;width:100%;text-align:center;letter-spacing:.065em;
+    font-size:2.2vh;line-height:1.65;padding:6vh 0 3vh;
+    background:linear-gradient(transparent,#160d08ac);opacity:0;transition:opacity .55s;
+  }
+  #invitation.show{opacity:1;animation:invite 7s both}
+  #invitation span{display:block;font-size:1.76vh;letter-spacing:.18em}
+  @keyframes invite{0%,100%{opacity:0}12%,80%{opacity:1}}
+  #detail{
+    position:absolute;inset:0;display:flex;align-items:center;padding:5vh 5.5vw 5vh 55vw;
+    background:linear-gradient(90deg,#190e0ac9,transparent 5%,transparent 47%,#1b110ee0 54%,#180f0cf5 100%);
+    opacity:0;transition:opacity .35s;
+  }
+  #detail.show{opacity:1;transition-duration:.7s}
+  .lettering{width:100%;max-height:100%;display:flex;flex-direction:column;min-width:0}
+  #copy{overflow:auto;scrollbar-width:thin;scrollbar-color:#e7bc8266 transparent;overflow-wrap:anywhere}
+  #copy>*{margin:0}
+  #copy [lang="zh-Hans"]{font-family:"Songti SC",STSong,SimSun,"Noto Serif CJK SC",serif;line-break:strict;text-wrap:pretty}
+  #detail.show :is(#chapter,#memory-title,#date,#message p,.memory-nav){animation:appear .62s var(--delay,0s) both}
+  #chapter,#number{color:#ffdaa0;letter-spacing:.075em;font-size:clamp(13px,1.45vh,16px);line-height:1.6}
+  #chapter span,#memory-title span{display:block}
+  #copy #memory-title{font-size:clamp(24px,3.2vh,36px);font-weight:400;line-height:1.24;margin-top:1.9vh;--delay:.18s}
+  #memory-title span{font-size:clamp(20px,2.43vh,28px);margin-top:.55vh;letter-spacing:.05em}
+  #copy #date{margin-top:1.3vh;letter-spacing:.04em;color:#e8d1b9;font-size:clamp(13px,1.5vh,17px);--delay:.36s}
+  #copy #message{margin-top:2.3vh;white-space:pre-line;line-height:1.65;font-size:clamp(16px,1.8vh,20px)}
+  #message p{margin:0;--delay:.58s}
+  #message p+p{margin-top:1.45vh}
+  #message [lang="zh-Hans"]{font-size:clamp(15px,1.68vh,19px);line-height:1.83;--delay:.83s}
+  #copy #message .closing{color:#ffda94;--delay:2.85s}
+  #detail.show :is(button,#copy){pointer-events:auto}
+  .memory-nav{display:flex;align-items:center;gap:1.1vw;margin-top:2.4vh;--delay:.85s;font-size:clamp(14px,1.65vh,19px)}
+  .memory-nav button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;
+    padding:.5em .25em;text-shadow:inherit}
+  .memory-nav button:hover{color:#ffd18a}
+  .memory-nav button:disabled{opacity:.28;cursor:default}
+  .memory-nav .arrow{font-size:1.65em}
+  #back{margin-left:auto;letter-spacing:.045em}
+  @media(max-aspect-ratio:6/5){
+    #detail{padding:56vh 8vw 3vh;align-items:flex-start;background:linear-gradient(transparent 51%,#190f0bea 59%)}
+    .memory-nav{margin-top:1vh}
+  }
+  .surprise{
+    position:fixed;inset:0;opacity:0;transition:opacity .75s;pointer-events:none;
+    text-align:center;color:#fff3dc;font:2.2vh/1.5 Georgia,SimSun,serif;text-shadow:0 2px 8px #27130e;
+  }
+  .surprise:not([inert]){opacity:1}
+  .surprise button{
+    font:inherit;font-size:.9em;color:inherit;letter-spacing:.065em;background:none;
+    border:0;border-bottom:1px solid currentColor;padding:.32em .15em;cursor:pointer;
+  }
+  .surprise:not([inert]) button{pointer-events:auto}
+  .surprise button:hover{color:#dfa959}
+  .hint{top:auto;padding:6vh 0 2vh;background:linear-gradient(transparent,#180d09dc)}
+  .hint span{display:block;font-size:.8em;letter-spacing:.15em}
+  #reading{display:grid;place-items:center;background:#130b087a;text-shadow:none}
+  #reading:not([inert]){pointer-events:auto}
+  #paper{
+    box-sizing:border-box;width:min(92vw,82vh,890px);max-height:92vh;overflow:auto;
+    padding:3.6vh min(6vw,7vh);color:#482e23;text-align:left;
+    font-size:clamp(16px,2.1vh,25px);line-height:1.58;
+    background:repeating-linear-gradient(67deg,#ab783009 0 1px,transparent 1px 4px),#fff5df;
+    box-shadow:0 12px 70px #1b0a0870;white-space:pre-wrap;overflow-wrap:anywhere;
+    transform:translateY(2vh);transition:transform .9s;
+  }
+  #reading:not([inert]) #paper{transform:none}
+  :is(#paper,#final,#approach) [lang="zh-Hans"]{
+    display:block;font:normal .88em/1.45 "Songti SC","STSong","SimSun","Noto Serif CJK SC",serif;
+    letter-spacing:.055em;
+  }
+  #paper p{margin:0 0 .84em}
+  #reading:not([inert]) #paper:not(.revealed) p{animation:appear .75s var(--wait) both}
+  #paper [lang="zh-Hans"]{color:#695044;line-height:1.65;margin-top:.14em;
+    line-break:strict;word-break:normal;overflow-wrap:normal;text-wrap:pretty;text-wrap:balance}
+  #paper .script [lang="zh-Hans"]{font-family:"KaiTi","STKaiti","Kaiti SC",serif;line-height:1.35}
+  #paper p:has(+.script:last-of-type){margin-bottom:0}
+  #paper .script{font:italic 1.48em/1.55 "Segoe Script",KaiTi,Georgia,serif}
+  #paper .seal{text-align:center;color:#912e37;font-size:.86em}
+  #paper button{display:block;margin:2vh auto 0}
+  #final{background:linear-gradient(#080f23a8,transparent 45%,transparent 58%,#080f23ce)}
+  #final{font-size:min(2.18vh,4vw);line-height:1.25;text-shadow:0 2px 6px #081326,0 0 16px #081326}
+  #final p{margin:0;white-space:pre-line}
+  #begin-message [lang]{font-size:.84em;margin-top:.3em}
+  #final p+p{margin-top:1.35vh}
+  #final .above{position:absolute;top:3.6%;width:100%;font-size:1.22em}
+  #final .below{position:absolute;bottom:3.4%;width:100%}
+  #final .wish{font-size:min(1.6em,5.3vw)}
+  #final nav{display:flex;justify-content:center;gap:4vw;margin-top:1.35vh}
+  #final button{letter-spacing:.035em}
+  #final:not([inert]) :is(p,nav){animation:appear 1.55s var(--wait,0s) both}
+  #final:not([inert]) nav{animation:appear 1.5s 6s both,enable 6s}
+  @keyframes enable{from,to{visibility:hidden}}
+  #sound{
+    position:fixed;z-index:2;top:2vh;right:1.6vw;width:44px;height:44px;padding:10px;
+    border:0;background:transparent;color:#fff3dc;cursor:pointer;opacity:.8;
+    filter:drop-shadow(0 1px 3px #20160f);transition:opacity .25s;
+  }
+  #sound:hover,#sound:focus-visible{opacity:1}
+  #sound[aria-pressed="true"] .waves,#sound[aria-pressed="false"] .silent{display:none}
+</style></head>
+<body>
+  <button id="sound" type="button" aria-label="Mute sound / 静音" aria-pressed="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 9h4l5-4v14l-5-4H3z"/>
+      <path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>
+      <path class="silent" d="m16 10 5 5m0-5-5 5"/>
+    </svg>
+  </button>
+  <button id="opening" type="button">
+    <span class="titles">
+      <span class="english"></span>
+      <span class="chinese" lang="zh-Hans"></span>
+      <span class="dates"></span>
+    </span>
+    <span class="begin"><span id="begin-message"></span></span>
+  </button>
+  <div class="memory-ui">
+    <div id="invitation">Choose a memory to revisit<span lang="zh-Hans">点击照片，重温我们的回忆</span></div>
+    <section id="detail" aria-live="polite" inert>
+      <div class="lettering">
+        <div id="copy" tabindex="0">
+          <p id="chapter"></p>
+          <h2 id="memory-title"></h2>
+          <p id="date"></p>
+          <div id="message"></div>
+        </div>
+        <nav class="memory-nav" aria-label="Memory navigation">
+          <button class="arrow" id="prev" aria-label="Previous memory">←</button>
+          <span id="number"></span>
+          <button class="arrow" id="next" aria-label="Next memory">→</button>
+          <button id="back">Back to gallery</button>
+        </nav>
+      </div>
+    </section>
+  </div>
+  <section class="surprise hint" id="extra" inert>
+    There's one more thing I want to show you.
+    <span lang="zh-Hans">还有一份惊喜，想送给你。</span>
+    <button id="approach">Continue<span lang="zh-Hans">继续</span></button>
+  </section>
+  <div class="surprise hint" id="unseal" inert>Open your letter<span lang="zh-Hans">打开属于你的信</span></div>
+  <section class="surprise" id="reading" inert>
+    <article id="paper" tabindex="0"><button id="finish">Continue<span lang="zh-Hans">继续</span></button></article>
+  </section>
+  <section class="surprise" id="final" inert>
+    <div class="above">
+      <p id="duration"></p>
+      <p id="narrative" style="--wait:1.8s"></p>
+    </div>
+    <div class="below">
+      <p class="wish" id="wish" style="--wait:3.8s"></p>
+      <p id="anniversary" style="--wait:5s"></p>
+      <nav><button id="revisit">Revisit our memories<span lang="zh-Hans">重温我们的回忆</span></button><button id="again">Watch again<span lang="zh-Hans">再看一次</span></button></nav>
+    </div>
+  </section>
+  <script type="module" src="/src/main.js"></script>
+</body></html>
