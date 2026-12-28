@@ -1,5 +1,9 @@
 # Our Fourth Winter
 
+**[Open the live 3D demo](https://liew0502.github.io/Our-Fourth-Winter/)** · No installation required
+
+Click to begin or press Enter. Press Esc to skip the introduction, then select a frame and use the arrow keys to explore. Visit all 12 memories and return to the gallery to unlock the letter. The public demo uses winter illustrations, fictional English and Chinese stories, and no audio.
+
 Create a little winter world filled with your favourite memories.
 
 Travel through falling snow to a candlelit cabin, explore twelve framed photographs, then open a sealed letter by the Christmas tree. The included stories are fictional. You can try the whole experience before choosing your own photographs or adapting the text for an anniversary, birthday or another occasion.
