@@ -48,7 +48,7 @@ export function createAudio(){
       track.target=track.remaining=media.volume=0
       if(scene==='ENDING_CINEMATIC' || scene==='ENDING_SCREEN') mix()
     })
-    media.src='/audio/'+name+'.mp3'
+    media.src=import.meta.env.BASE_URL+'audio/'+name+'.mp3'
   }
 
   function play(track){

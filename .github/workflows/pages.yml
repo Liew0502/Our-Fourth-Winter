@@ -25,6 +25,8 @@ jobs:
       - name: Build only the fictional demo
         run: |
           rm -rf public src/private.local.js
+          mkdir -p public/audio
+          cp demo-audio/{background,ending,wind,fireplace,memory,surprise,envelope}.mp3 public/audio/
           npm ci
           npm run build -- --base="./"
       - uses: actions/upload-pages-artifact@v3

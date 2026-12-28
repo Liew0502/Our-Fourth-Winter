@@ -2,7 +2,7 @@
 
 **[Open the live 3D demo](https://liew0502.github.io/Our-Fourth-Winter/)** · No installation required
 
-Click to begin or press Enter. Press Esc to skip the introduction, then select a frame and use the arrow keys to explore. Visit all 12 memories and return to the gallery to unlock the letter. The public demo uses winter illustrations, fictional English and Chinese stories, and no audio.
+Click to begin or press Enter. Press Esc to skip the introduction, then select a frame and use the arrow keys to explore. Visit all 12 memories and return to the gallery to unlock the letter. The public demo uses winter illustrations, fictional English and Chinese stories, and original music and sound effects. Press **M** to mute or unmute.
 
 Create a little winter world filled with your favourite memories.
 
@@ -95,7 +95,7 @@ Images retain their aspect ratio. Wide or tall images get padding so the entire 
 
 ## Audio Customisation
 
-The project starts silent. Each file is optional. Place MP3s you have permission to use in `public/audio/` and reload the page.
+The Pages demo plays music after you start. For local playback, copy the seven MP3s from `demo-audio/` into `public/audio/`. Each file is optional. Place MP3s you have permission to use in `public/audio/` and reload the page.
 
 | File | Purpose |
 | --- | --- |
@@ -155,7 +155,7 @@ Run `npm ci` while online first. Once dependencies are installed, both the devel
 
 ## Privacy
 
-The public examples contain no personal photographs or audio. Keep your personal captions and letter in the local override. Git ignores that file, photos, audio and build output by default. Check `git status` and `git diff --cached` before publishing. Ignore rules do not remove files already committed or erase history.
+The public examples contain no personal photographs or private recordings. Keep your personal captions and letter in the local override. Git ignores that file, photos, audio and build output by default. Check `git status` and `git diff --cached` before publishing. Ignore rules do not remove files already committed or erase history.
 
 **A build can expose private material.** Vite bundles local text and copies the contents of `public/`, including ignored files. Anyone with access to a deployment or shared build can retrieve these assets. Review permissions, consent and embedded metadata before sharing. Never store secrets in browser code.
 
@@ -171,4 +171,4 @@ The public examples contain no personal photographs or audio. Keep your personal
 
 ## Licence and Credits
 
-The project source is available under the [MIT licence](LICENSE). [Three.js](https://github.com/mrdoob/three.js) and [Vite](https://github.com/vitejs/vite) are MIT-licensed projects. Third-party dependencies retain their own licences. The project licence does not grant rights to any photos, recordings or music you add.
+The demo soundtrack and effects were generated with OpenAI Sound for this experience. The MIT licence applies to the code only. The project source is available under the [MIT licence](LICENSE). [Three.js](https://github.com/mrdoob/three.js) and [Vite](https://github.com/vitejs/vite) are MIT-licensed projects. Third-party dependencies retain their own licences. The project licence does not grant rights to any photos, recordings or music you add.
